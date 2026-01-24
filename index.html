@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+    <header id="inicio">
+        <nav class="navstyle">
+            <img src="/assest/icon1.png" class="iconstyle">
+            <h1 class="title1style">Task Me</h1>
+            <ul class="liststyle1">
+                <li><a href="#inicio" class="options">Inicio</a></li>
+                <li><a href="#creacion" class="options">Gestión Tareas</a></li>
+                <li><a href="#visualiza" class="options">Visualización</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!--Gestor de tareas-->
+        <section id="creacion" class="section1">
+            <h2 class="title2style">Gestión de tareas</h2>
+            <div class="div2">
+                <button id="boton1" class="botones" onclick="crear()">Crear Tarea</button>
+                <button id="boton2" class="botones" onclick="modificar()">Modificar Tarea</button>
+                <button id="boton3" class="botones" onclick="eliminar()">Eliminar Tarea</button>
+                <button id="boton4" class="botones" onclick="buscar()">Buscar Tarea</button>
+            </div>
+
+            <!--1. Creación de tareas-->
+            <form id="form1" class="form1">
+                <label for="tarea" class="label">Nombre de la tarea:</label>
+                <input type="text" id="tarea" maxlength="25" class="input"><br><br>
+
+                <label for="estado" class="label">Elige el estado de la tarea:</label>
+                <select id="estado" class="selection">
+                    <option>Pendiente</option>
+                    <option>En proceso</option>
+                    <option>Completado</option>
+                </select><br><br>
+
+                <input type="button" value="Guardar" onclick="nuevatarea()" class="boton1"><br><br>
+                <p id="mensaje1" class="mensaje1"></p>
+            </form>
+
+            <!--2. Modificación de tareas-->
+            <form id="form2" class="form2">
+                <label for="ID" class="label">ID de la tarea:</label>
+                <input type="number" id="ID" maxlength="25" class="input">
+                <input type="button" onclick="buscatarea()" value="Buscar" class="boton1"><br><br>
+
+                <label for="nametask" class="label">Nombre de la tarea:</label>
+                <input type="text" id="nametask" maxlength="25" class="input"><br><br>
+
+                <label for="estado2" class="label">Elige el estado de la tarea:</label>
+                <select id="estado2" class="selection">
+                    <option>Pendiente</option>
+                    <option>En proceso</option>
+                    <option>Completado</option>
+                </select><br><br>
+                <input type="button" value="Guardar Cambios" onclick="modificartarea()" class="boton1"><br><br>
+                <p id="mensaje2" class="mensaje1"></p>
+            </form>
+            
+            <!--3. Eliminar tareas-->
+            <form id="form3" class="form3">
+                <label for="ID2" class="label">ID de la tarea:</label>
+                <input type="number" id="ID2" maxlength="25" class="input">
+                <input type="button" onclick="buscatarea2()" value="Buscar" class="boton1"><br><br>
+
+                <p class="label">Nombre de la tarea: <span id="nametask2" class="label"></span></p><br>
+
+                <p class="label">Estado de la tarea: <span id="estado3" class="label"></span></p><br>
+                
+                <input type="button" value="Eliminar Tarea" onclick="eliminartarea()" class="boton1">
+                <p id="mensaje3" class="mensaje1"></p>
+            </form>
+
+            <form id="form4" class="form4">
+                <label for="ID3" class="label">ID de la tarea:</label>
+                <input type="number" id="ID3" maxlength="25" class="input">
+                <input type="button" onclick="buscatarea3()" value="Buscar" class="boton1"><br><br>
+
+                <p class="label">Nombre de la tarea: <span id="nametask3" class="label"></span></p><br>
+
+                <p class="label">Estado de la tarea: <span id="estado4" class="label"></span></p><br>
+            
+                <p class="label">Fecha de registro: <span id="fecha3" class="label"></span></p><br>
+            </form>
+        </section>
+        </section>
+
+        <!--Visualización de tareas-->
+        <section id="visualiza" class="section2">
+            <h2 class="title2style">Visualización de tareas</h2>
+            <div class="div2">
+                <button id="boton5" class="botones" onclick="filtro('todas')">Todas las tareas</button>
+                <button id="boton6" class="botones" onclick="filtro('pendiente')" style="background-color: rgb(234, 52, 52)">Pendientes</button>
+                <button id="boton7" class="botones" onclick="filtro('proceso')" style="background-color: rgba(104, 153, 213, 0.953)">En proceso</button>
+                <button id="boton8" class="botones" onclick="filtro('completado')" style="background-color:rgb(91, 241, 91)">Completadas</button>
+            </div>
+            
+            <!--Área de estados-->
+            <div class="div1" id="filtro">
+            </div>
+
+        </section>
+    </main>
+        <script src="/javascript/creacion.js"></script>
+        <script src="/javascript/mostrarcme.js"></script>
+</body>
+</html>
